@@ -1,0 +1,626 @@
+{
+  "meta": {
+    "name": "配套记录带：64次折返与2段实际停转",
+    "cellsPerTurn": 72,
+    "countLimit": 144,
+    "turnarounds": 64,
+    "stops": 2,
+    "overLimitTurnaround": 41,
+    "seed": 20261208,
+    "cellMoveMs": 34
+  },
+  "records": [
+    {
+      "seq": 1,
+      "time": 0,
+      "dir": "F",
+      "count": 0,
+      "durationMs": null,
+      "note": "起点-正向上盘",
+      "stopId": null
+    },
+    {
+      "seq": 2,
+      "time": 714,
+      "dir": "R",
+      "count": 21,
+      "durationMs": null,
+      "note": "第1次折返",
+      "stopId": null
+    },
+    {
+      "seq": 3,
+      "time": 1292,
+      "dir": "F",
+      "count": 4,
+      "durationMs": null,
+      "note": "第2次折返",
+      "stopId": null
+    },
+    {
+      "seq": 4,
+      "time": 2142,
+      "dir": "R",
+      "count": 29,
+      "durationMs": null,
+      "note": "第3次折返",
+      "stopId": null
+    },
+    {
+      "seq": 5,
+      "time": 2890,
+      "dir": "F",
+      "count": 7,
+      "durationMs": null,
+      "note": "第4次折返",
+      "stopId": null
+    },
+    {
+      "seq": 6,
+      "time": 3502,
+      "dir": "R",
+      "count": 25,
+      "durationMs": null,
+      "note": "第5次折返",
+      "stopId": null
+    },
+    {
+      "seq": 7,
+      "time": 3910,
+      "dir": "F",
+      "count": 13,
+      "durationMs": null,
+      "note": "第6次折返",
+      "stopId": null
+    },
+    {
+      "seq": 8,
+      "time": 4726,
+      "dir": "R",
+      "count": 37,
+      "durationMs": null,
+      "note": "第7次折返",
+      "stopId": null
+    },
+    {
+      "seq": 9,
+      "time": 5576,
+      "dir": "F",
+      "count": 12,
+      "durationMs": null,
+      "note": "第8次折返",
+      "stopId": null
+    },
+    {
+      "seq": 10,
+      "time": 6494,
+      "dir": "R",
+      "count": 39,
+      "durationMs": null,
+      "note": "第9次折返",
+      "stopId": null
+    },
+    {
+      "seq": 11,
+      "time": 6936,
+      "dir": "F",
+      "count": 26,
+      "durationMs": null,
+      "note": "第10次折返",
+      "stopId": null
+    },
+    {
+      "seq": 12,
+      "time": 7752,
+      "dir": "R",
+      "count": 50,
+      "durationMs": null,
+      "note": "第11次折返",
+      "stopId": null
+    },
+    {
+      "seq": 13,
+      "time": 8126,
+      "dir": "S",
+      "count": 39,
+      "durationMs": 1400,
+      "note": "实际停转-第1段",
+      "stopId": "stop-1"
+    },
+    {
+      "seq": 14,
+      "time": 9900,
+      "dir": "F",
+      "count": 28,
+      "durationMs": null,
+      "note": "第12次折返",
+      "stopId": null
+    },
+    {
+      "seq": 15,
+      "time": 10614,
+      "dir": "R",
+      "count": 49,
+      "durationMs": null,
+      "note": "第13次折返",
+      "stopId": null
+    },
+    {
+      "seq": 16,
+      "time": 11090,
+      "dir": "F",
+      "count": 35,
+      "durationMs": null,
+      "note": "第14次折返",
+      "stopId": null
+    },
+    {
+      "seq": 17,
+      "time": 11600,
+      "dir": "R",
+      "count": 50,
+      "durationMs": null,
+      "note": "第15次折返",
+      "stopId": null
+    },
+    {
+      "seq": 18,
+      "time": 12348,
+      "dir": "F",
+      "count": 28,
+      "durationMs": null,
+      "note": "第16次折返",
+      "stopId": null
+    },
+    {
+      "seq": 19,
+      "time": 12790,
+      "dir": "R",
+      "count": 41,
+      "durationMs": null,
+      "note": "第17次折返",
+      "stopId": null
+    },
+    {
+      "seq": 20,
+      "time": 13198,
+      "dir": "F",
+      "count": 29,
+      "durationMs": null,
+      "note": "第18次折返",
+      "stopId": null
+    },
+    {
+      "seq": 21,
+      "time": 14150,
+      "dir": "R",
+      "count": 57,
+      "durationMs": null,
+      "note": "第19次折返",
+      "stopId": null
+    },
+    {
+      "seq": 22,
+      "time": 14864,
+      "dir": "F",
+      "count": 36,
+      "durationMs": null,
+      "note": "第20次折返",
+      "stopId": null
+    },
+    {
+      "seq": 23,
+      "time": 15578,
+      "dir": "R",
+      "count": 57,
+      "durationMs": null,
+      "note": "第21次折返",
+      "stopId": null
+    },
+    {
+      "seq": 24,
+      "time": 15986,
+      "dir": "F",
+      "count": 45,
+      "durationMs": null,
+      "note": "第22次折返",
+      "stopId": null
+    },
+    {
+      "seq": 25,
+      "time": 16462,
+      "dir": "R",
+      "count": 59,
+      "durationMs": null,
+      "note": "第23次折返",
+      "stopId": null
+    },
+    {
+      "seq": 26,
+      "time": 17074,
+      "dir": "F",
+      "count": 41,
+      "durationMs": null,
+      "note": "第24次折返",
+      "stopId": null
+    },
+    {
+      "seq": 27,
+      "time": 17856,
+      "dir": "R",
+      "count": 64,
+      "durationMs": null,
+      "note": "第25次折返",
+      "stopId": null
+    },
+    {
+      "seq": 28,
+      "time": 18604,
+      "dir": "F",
+      "count": 42,
+      "durationMs": null,
+      "note": "第26次折返",
+      "stopId": null
+    },
+    {
+      "seq": 29,
+      "time": 19386,
+      "dir": "R",
+      "count": 65,
+      "durationMs": null,
+      "note": "第27次折返",
+      "stopId": null
+    },
+    {
+      "seq": 30,
+      "time": 20304,
+      "dir": "F",
+      "count": 38,
+      "durationMs": null,
+      "note": "第28次折返",
+      "stopId": null
+    },
+    {
+      "seq": 31,
+      "time": 21256,
+      "dir": "R",
+      "count": 66,
+      "durationMs": null,
+      "note": "第29次折返",
+      "stopId": null
+    },
+    {
+      "seq": 32,
+      "time": 21596,
+      "dir": "F",
+      "count": 56,
+      "durationMs": null,
+      "note": "第30次折返",
+      "stopId": null
+    },
+    {
+      "seq": 33,
+      "time": 22038,
+      "dir": "R",
+      "count": 69,
+      "durationMs": null,
+      "note": "第31次折返",
+      "stopId": null
+    },
+    {
+      "seq": 34,
+      "time": 22582,
+      "dir": "F",
+      "count": 53,
+      "durationMs": null,
+      "note": "第32次折返",
+      "stopId": null
+    },
+    {
+      "seq": 35,
+      "time": 22990,
+      "dir": "R",
+      "count": 65,
+      "durationMs": null,
+      "note": "第33次折返",
+      "stopId": null
+    },
+    {
+      "seq": 36,
+      "time": 23704,
+      "dir": "F",
+      "count": 44,
+      "durationMs": null,
+      "note": "第34次折返",
+      "stopId": null
+    },
+    {
+      "seq": 37,
+      "time": 24350,
+      "dir": "R",
+      "count": 63,
+      "durationMs": null,
+      "note": "第35次折返",
+      "stopId": null
+    },
+    {
+      "seq": 38,
+      "time": 24758,
+      "dir": "F",
+      "count": 51,
+      "durationMs": null,
+      "note": "第36次折返",
+      "stopId": null
+    },
+    {
+      "seq": 39,
+      "time": 25336,
+      "dir": "R",
+      "count": 68,
+      "durationMs": null,
+      "note": "第37次折返",
+      "stopId": null
+    },
+    {
+      "seq": 40,
+      "time": 25812,
+      "dir": "F",
+      "count": 54,
+      "durationMs": null,
+      "note": "第38次折返",
+      "stopId": null
+    },
+    {
+      "seq": 41,
+      "time": 26220,
+      "dir": "R",
+      "count": 66,
+      "durationMs": null,
+      "note": "第39次折返",
+      "stopId": null
+    },
+    {
+      "seq": 42,
+      "time": 26696,
+      "dir": "F",
+      "count": 52,
+      "durationMs": null,
+      "note": "第40次折返",
+      "stopId": null
+    },
+    {
+      "seq": 43,
+      "time": 30028,
+      "dir": "R",
+      "count": 150,
+      "durationMs": null,
+      "note": "第41次折返-越过上限144后立刻反转",
+      "stopId": null
+    },
+    {
+      "seq": 44,
+      "time": 30844,
+      "dir": "F",
+      "count": 126,
+      "durationMs": null,
+      "note": "第42次折返",
+      "stopId": null
+    },
+    {
+      "seq": 45,
+      "time": 31116,
+      "dir": "R",
+      "count": 134,
+      "durationMs": null,
+      "note": "第43次折返",
+      "stopId": null
+    },
+    {
+      "seq": 46,
+      "time": 31490,
+      "dir": "F",
+      "count": 123,
+      "durationMs": null,
+      "note": "第44次折返",
+      "stopId": null
+    },
+    {
+      "seq": 47,
+      "time": 31796,
+      "dir": "R",
+      "count": 132,
+      "durationMs": null,
+      "note": "第45次折返",
+      "stopId": null
+    },
+    {
+      "seq": 48,
+      "time": 32204,
+      "dir": "F",
+      "count": 120,
+      "durationMs": null,
+      "note": "第46次折返",
+      "stopId": null
+    },
+    {
+      "seq": 49,
+      "time": 32612,
+      "dir": "R",
+      "count": 132,
+      "durationMs": null,
+      "note": "第47次折返",
+      "stopId": null
+    },
+    {
+      "seq": 50,
+      "time": 32986,
+      "dir": "F",
+      "count": 121,
+      "durationMs": null,
+      "note": "第48次折返",
+      "stopId": null
+    },
+    {
+      "seq": 51,
+      "time": 33360,
+      "dir": "R",
+      "count": 132,
+      "durationMs": null,
+      "note": "第49次折返",
+      "stopId": null
+    },
+    {
+      "seq": 52,
+      "time": 33972,
+      "dir": "F",
+      "count": 114,
+      "durationMs": null,
+      "note": "第50次折返",
+      "stopId": null
+    },
+    {
+      "seq": 53,
+      "time": 34584,
+      "dir": "R",
+      "count": 132,
+      "durationMs": null,
+      "note": "第51次折返",
+      "stopId": null
+    },
+    {
+      "seq": 54,
+      "time": 35298,
+      "dir": "F",
+      "count": 111,
+      "durationMs": null,
+      "note": "第52次折返",
+      "stopId": null
+    },
+    {
+      "seq": 55,
+      "time": 35536,
+      "dir": "S",
+      "count": 118,
+      "durationMs": 900,
+      "note": "实际停转-第2段",
+      "stopId": "stop-2"
+    },
+    {
+      "seq": 56,
+      "time": 36674,
+      "dir": "R",
+      "count": 125,
+      "durationMs": null,
+      "note": "第53次折返",
+      "stopId": null
+    },
+    {
+      "seq": 57,
+      "time": 37354,
+      "dir": "F",
+      "count": 105,
+      "durationMs": null,
+      "note": "第54次折返",
+      "stopId": null
+    },
+    {
+      "seq": 58,
+      "time": 37966,
+      "dir": "R",
+      "count": 123,
+      "durationMs": null,
+      "note": "第55次折返",
+      "stopId": null
+    },
+    {
+      "seq": 59,
+      "time": 38544,
+      "dir": "F",
+      "count": 106,
+      "durationMs": null,
+      "note": "第56次折返",
+      "stopId": null
+    },
+    {
+      "seq": 60,
+      "time": 39258,
+      "dir": "R",
+      "count": 127,
+      "durationMs": null,
+      "note": "第57次折返",
+      "stopId": null
+    },
+    {
+      "seq": 61,
+      "time": 40142,
+      "dir": "F",
+      "count": 101,
+      "durationMs": null,
+      "note": "第58次折返",
+      "stopId": null
+    },
+    {
+      "seq": 62,
+      "time": 40720,
+      "dir": "R",
+      "count": 118,
+      "durationMs": null,
+      "note": "第59次折返",
+      "stopId": null
+    },
+    {
+      "seq": 63,
+      "time": 41672,
+      "dir": "F",
+      "count": 90,
+      "durationMs": null,
+      "note": "第60次折返",
+      "stopId": null
+    },
+    {
+      "seq": 64,
+      "time": 42522,
+      "dir": "R",
+      "count": 115,
+      "durationMs": null,
+      "note": "第61次折返",
+      "stopId": null
+    },
+    {
+      "seq": 65,
+      "time": 42998,
+      "dir": "F",
+      "count": 101,
+      "durationMs": null,
+      "note": "第62次折返",
+      "stopId": null
+    },
+    {
+      "seq": 66,
+      "time": 43814,
+      "dir": "R",
+      "count": 125,
+      "durationMs": null,
+      "note": "第63次折返",
+      "stopId": null
+    },
+    {
+      "seq": 67,
+      "time": 44392,
+      "dir": "F",
+      "count": 108,
+      "durationMs": null,
+      "note": "第64次折返",
+      "stopId": null
+    },
+    {
+      "seq": 68,
+      "time": 44868,
+      "dir": "F",
+      "count": 122,
+      "durationMs": null,
+      "note": "终点-记录结束",
+      "stopId": null
+    }
+  ]
+}

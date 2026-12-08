@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手轮转向回放仪</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="24" cy="24" r="5" fill="currentColor"/>
+        <path d="M24 4v10M24 34v10M4 24h10M34 24h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>手轮转向回放仪</h1>
+        <p>方向变更 · 计数记录 · 逐格核对正转 / 反转 / 停转</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="sampleBtn" class="btn primary" type="button">载入配套记录带</button>
+      <button id="openFileBtn" class="btn" type="button">载入记录文件</button>
+      <button id="pasteBtn" class="btn" type="button">粘贴记录</button>
+      <input id="fileInput" type="file" hidden accept=".txt,.csv,.tsv,.json,.jsonl,.tape,text/plain,application/json">
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card dial-card" aria-labelledby="dialTitle">
+      <div class="card-head">
+        <h2 id="dialTitle">机械盘</h2>
+        <span id="dialState" class="state-badge F">正转 F</span>
+      </div>
+
+      <div class="dial-wrap">
+        <svg id="dialSvg" viewBox="0 0 480 480" role="img" aria-label="带方向标记的七十二格手轮机械盘">
+          <defs>
+            <radialGradient id="bezelGradient" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stop-color="#263244"/>
+              <stop offset="72%" stop-color="#151d2a"/>
+              <stop offset="100%" stop-color="#0c121c"/>
+            </radialGradient>
+            <linearGradient id="wheelGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3a475c"/>
+              <stop offset="55%" stop-color="#202a3a"/>
+              <stop offset="100%" stop-color="#121a27"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="240" cy="240" r="228" fill="url(#bezelGradient)" stroke="#334155" stroke-width="2"/>
+          <circle cx="240" cy="240" r="214" fill="none" stroke="#223044" stroke-width="10"/>
+          <g id="fixedTicks"></g>
+
+          <g class="direction-markers" aria-hidden="true">
+            <path d="M 92 116 A 190 190 0 0 1 176 58" fill="none" stroke="#54d6a8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 170 47 L 184 61 L 164 67 Z" fill="#54d6a8"/>
+            <text x="104" y="92" class="direction-label forward">正转</text>
+
+            <path d="M 388 364 A 190 190 0 0 1 304 422" fill="none" stroke="#62b7ff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 310 433 L 296 419 L 316 413 Z" fill="#62b7ff"/>
+            <text x="344" y="398" class="direction-label reverse">反转</text>
+          </g>
+
+          <path d="M 240 8 L 228 28 L 252 28 Z" fill="#ff5d6c"/>
+          <line x1="240" y1="28" x2="240" y2="42" stroke="#ff5d6c" stroke-width="3" stroke-linecap="round"/>
+
+          <g id="wheelGroup">
+            <circle cx="240" cy="240" r="150" fill="url(#wheelGradient)" stroke="#46566e" stroke-width="5"/>
+            <circle cx="240" cy="240" r="126" fill="none" stroke="#0d1420" stroke-width="16"/>
+            <circle cx="240" cy="240" r="126" fill="none" stroke="#334155" stroke-width="2"/>
+
+            <g stroke="#52627a" stroke-width="18" stroke-linecap="round">
+              <line x1="240" y1="240" x2="240" y2="126"/>
+              <line x1="240" y1="240" x2="338.7" y2="297"/>
+              <line x1="240" y1="240" x2="141.3" y2="297"/>
+            </g>
+            <g fill="#111827" stroke="#64748b" stroke-width="4">
+              <circle cx="240" cy="112" r="18"/>
+              <circle cx="351" cy="304" r="18"/>
+              <circle cx="129" cy="304" r="18"/>
+            </g>
+
+            <line x1="240" y1="150" x2="240" y2="190" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 240 198 L 228 180 L 252 180 Z" fill="#ffb020"/>
+
+            <circle cx="240" cy="240" r="42" fill="#101827" stroke="#64748b" stroke-width="4"/>
+            <circle cx="240" cy="240" r="12" fill="#ffb020"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="readouts">
+        <div class="readout">
+          <span>计数 C</span>
+          <strong id="countReadout">—</strong>
+        </div>
+        <div class="readout">
+          <span>盘角 θ</span>
+          <strong id="angleReadout">—</strong>
+        </div>
+        <div class="readout">
+          <span>机械格位</span>
+          <strong id="cellReadout">—</strong>
+        </div>
+      </div>
+
+      <div class="transport" role="group" aria-label="逐格回放控制">
+        <button id="firstBtn" class="btn icon-text" type="button" title="回到第一帧">首格</button>
+        <button id="prevBtn" class="btn" type="button">后退一格</button>
+        <button id="playBtn" class="btn primary play-btn" type="button">播放</button>
+        <button id="nextBtn" class="btn" type="button">前进一格</button>
+        <button id="lastBtn" class="btn icon-text" type="button">末格</button>
+      </div>
+
+      <div class="control-row">
+        <label class="speed-control">速度
+          <select id="speedSelect">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+        <button id="prevTurnBtn" class="btn small" type="button">上一折返</button>
+        <button id="nextTurnBtn" class="btn small" type="button">下一折返</button>
+      </div>
+
+      <input id="scrubber" class="scrubber" type="range" min="0" max="0" value="0" aria-label="回放帧进度">
+      <div id="frameMeta" class="frame-meta">尚未载入记录</div>
+    </section>
+
+    <section class="card curve-card" aria-labelledby="curveTitle">
+      <div class="card-head">
+        <h2 id="curveTitle">折返局部曲线</h2>
+        <div id="selectPerf" class="perf" title="从点选到曲线 DOM 更新的耗时">选点耗时 — ms</div>
+      </div>
+
+      <div id="selectionSummary" class="selection-summary" aria-live="polite">
+        载入配套记录带后，点选右侧任一折返或下方概览圆点。
+      </div>
+      <div id="curveHost" class="curve-host empty">
+        <div class="empty-panel">局部曲线将在此处逐格显示</div>
+      </div>
+
+      <div class="subhead-row">
+        <h3>全部折返概览</h3>
+        <span>点击圆点跳转到对应折返</span>
+      </div>
+      <div id="overviewHost" class="overview-host"></div>
+
+      <div id="warnings" class="warnings" hidden></div>
+    </section>
+
+    <aside class="card tape-card" aria-label="记录与折返列表">
+      <div class="tabs" role="tablist" aria-label="记录视图">
+        <button id="tabTurns" class="tab active" type="button" role="tab" aria-selected="true">
+          折返 <span id="turnCount" class="count-pill">0</span>
+        </button>
+        <button id="tabRecords" class="tab" type="button" role="tab" aria-selected="false">
+          记录 <span id="recordCount" class="count-pill">0</span>
+        </button>
+      </div>
+
+      <div id="turnPanel" class="tab-panel">
+        <div id="turnList" class="turn-list" aria-label="64次折返列表"></div>
+      </div>
+
+      <div id="recordPanel" class="tab-panel" hidden>
+        <div class="table-wrap">
+          <table id="recordTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>时间</th>
+                <th>方向</th>
+                <th>计数</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody id="recordBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="loadStatus" class="load-status" role="status">等待载入</div>
+    </aside>
+  </main>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div>松开鼠标即可载入记录文件</div>
+  </div>
+
+  <dialog id="pasteDialog" class="paste-dialog">
+    <div class="dialog-card">
+      <h2>粘贴方向与计数记录</h2>
+      <p>支持每行 <code>T=120 D=F C=18</code>、<code>0,F,0</code>、<code>F:12</code>、JSON/JSONL；任意字段被分片拆开也可由流式解析器拼接。</p>
+      <textarea id="pasteText" rows="13" spellcheck="false" placeholder="例如：&#10;0,F,0&#10;120,F,18&#10;260,R,7&#10;300,S,7 duration=1200&#10;450,F,20"></textarea>
+      <div class="dialog-actions">
+        <button id="pasteCancelBtn" class="btn" type="button">取消</button>
+        <button id="pasteLoadBtn" class="btn primary" type="button">解析并载入</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/app.mjs"></script>
+</body>
+</html>
