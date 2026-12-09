@@ -186,7 +186,108 @@
 
       <div id="loadStatus" class="load-status" role="status">等待载入</div>
     </aside>
+
+    <section class="card maintenance-card" aria-labelledby="maintTitle">
+      <div class="card-head">
+        <h2 id="maintTitle">轴承保养 · 按轴里程</h2>
+        <div class="maint-actions">
+          <button id="mileageBtn" class="btn small" type="button">按轴登记里程</button>
+          <button id="replaceBtn" class="btn small" type="button">换轴</button>
+          <button id="maintSampleBtn" class="btn small primary" type="button">载入三轴回放</button>
+          <button id="maintPasteBtn" class="btn small" type="button">粘贴保养记录</button>
+        </div>
+      </div>
+      <p class="maint-hint">
+        里程按实际走过的路程累计：正转半圈再反转半圈（各半圈）正好一整圈，停转期间不累计。
+        每满一圈签发一张独立圈签；累计里程越过里程线即可领保养票，同一根轴同一门槛只出一张。
+      </p>
+
+      <div id="axisCards" class="axis-cards" aria-label="三轴里程登记"></div>
+
+      <div class="subhead-row maint-subhead">
+        <h3>三轴同步回放</h3>
+        <div class="maint-replay-controls">
+          <button id="maintPrevBtn" class="btn small" type="button">上一记录</button>
+          <button id="maintPlayBtn" class="btn small primary" type="button">播放</button>
+          <button id="maintNextBtn" class="btn small" type="button">下一记录</button>
+          <button id="maintResetBtn" class="btn small" type="button">复位</button>
+          <span id="maintReplayMeta" class="maint-replay-meta">—</span>
+        </div>
+      </div>
+
+      <div id="maintTimeline" class="maint-timeline" aria-label="三轴同步记录时间线"></div>
+      <div id="maintLedger" class="maint-ledger"></div>
+    </section>
   </main>
+
+  <dialog id="mileageDialog" class="paste-dialog">
+    <div class="dialog-card">
+      <h2>按轴登记里程</h2>
+      <p>为选定轴登记一次转向记录。计数为手轮累计格数；停转请把方向切到「停转」，停转不计里程。</p>
+      <div class="maint-form">
+        <label>轴
+          <select id="mileageAxis"></select>
+        </label>
+        <label>方向
+          <select id="mileageDir">
+            <option value="F">正转 F</option>
+            <option value="R">反转 R</option>
+            <option value="S">停转 S</option>
+          </select>
+        </label>
+        <label>累计计数 C
+          <input id="mileageCount" type="number" step="1" placeholder="例如 120">
+        </label>
+        <label>分包 P
+          <input id="mileagePacket" type="text" placeholder="pkt-1" autocomplete="off">
+        </label>
+        <label>备注 N
+          <input id="mileageNote" type="text" placeholder="可选" autocomplete="off">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button id="mileageCancelBtn" class="btn" type="button">取消</button>
+        <button id="mileageSubmitBtn" class="btn primary" type="button">登记里程</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="replaceDialog" class="paste-dialog">
+    <div class="dialog-card">
+      <h2>更换新轴</h2>
+      <p>换轴后旧轴累计值封存，新轴从给定起算点重新累计；旧轴与新轴的里程可分别核回。</p>
+      <div class="maint-form">
+        <label>轴
+          <select id="replaceAxis"></select>
+        </label>
+        <label>新轴编号 SH
+          <input id="replaceShaft" type="text" placeholder="例如 A-S2" autocomplete="off">
+        </label>
+        <label>新轴起算点 SC
+          <input id="replaceStart" type="number" step="1" placeholder="例如 500">
+        </label>
+        <label>备注 N
+          <input id="replaceNote" type="text" placeholder="可选" autocomplete="off">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button id="replaceCancelBtn" class="btn" type="button">取消</button>
+        <button id="replaceSubmitBtn" class="btn primary" type="button">确认换轴</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="maintPasteDialog" class="paste-dialog">
+    <div class="dialog-card">
+      <h2>粘贴保养记录</h2>
+      <p>支持每行 <code>A F 120</code>、<code>X=A D=R C=40 P=pkt-2</code>、<code>A zero</code>、<code>A replace SC=500 SH=A-S2</code> 或 JSON/JSONL。</p>
+      <textarea id="maintPasteText" rows="12" spellcheck="false" placeholder="例如：&#10;A F 0&#10;A F 36&#10;A S 36 M=1200&#10;A R 0&#10;B replace SC=500 SH=B-S2"></textarea>
+      <div class="dialog-actions">
+        <button id="maintPasteCancelBtn" class="btn" type="button">取消</button>
+        <button id="maintPasteLoadBtn" class="btn primary" type="button">解析并载入</button>
+      </div>
+    </div>
+  </dialog>
 
   <div id="dropOverlay" class="drop-overlay" hidden>
     <div>松开鼠标即可载入记录文件</div>
@@ -205,5 +306,6 @@
   </dialog>
 
   <script type="module" src="/src/app.mjs"></script>
+  <script type="module" src="/src/maintenance-ui.mjs"></script>
 </body>
 </html>

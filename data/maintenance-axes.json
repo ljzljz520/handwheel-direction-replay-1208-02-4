@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "name": "三轴保养回放：独立圈签、换向跨包、手动归零与换新轴",
+    "cellsPerTurn": 72,
+    "thresholds": [
+      72,
+      144,
+      288,
+      576
+    ],
+    "cellMoveMs": 34,
+    "axes": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "records": [
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 0,
+      "packetId": "p1",
+      "note": "A 起点",
+      "seq": 1,
+      "time": 0
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 0,
+      "packetId": "p1",
+      "note": "B 起点",
+      "seq": 2,
+      "time": 0
+    },
+    {
+      "axis": "C",
+      "dir": "F",
+      "count": 0,
+      "packetId": "p1",
+      "note": "C 起点",
+      "seq": 3,
+      "time": 0
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 60,
+      "packetId": "p1",
+      "seq": 4,
+      "time": 2040
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 20,
+      "packetId": "p1",
+      "seq": 5,
+      "time": 2720
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 40,
+      "packetId": "p1",
+      "seq": 6,
+      "time": 3400
+    },
+    {
+      "axis": "C",
+      "dir": "F",
+      "count": 90,
+      "packetId": "p1",
+      "seq": 7,
+      "time": 6460
+    },
+    {
+      "axis": "A",
+      "dir": "R",
+      "count": 30,
+      "packetId": "p2",
+      "note": "A 换向跨包 p1→p2",
+      "seq": 8,
+      "time": 7480
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 80,
+      "packetId": "p2",
+      "seq": 9,
+      "time": 8840
+    },
+    {
+      "axis": "B",
+      "dir": "S",
+      "count": 80,
+      "durationMs": 1500,
+      "packetId": "p2",
+      "note": "B 停转，不累计",
+      "seq": 10,
+      "time": 8840
+    },
+    {
+      "axis": "C",
+      "dir": "R",
+      "count": 60,
+      "packetId": "p2",
+      "note": "C 换向跨包 p1→p2",
+      "seq": 11,
+      "time": 9860
+    },
+    {
+      "axis": "A",
+      "dir": "R",
+      "count": 10,
+      "packetId": "p2",
+      "seq": 12,
+      "time": 10540
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 130,
+      "packetId": "p3",
+      "seq": 13,
+      "time": 13740
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 160,
+      "packetId": "p3",
+      "seq": 14,
+      "time": 14760
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 45,
+      "packetId": "p3",
+      "note": "A 换向跨包 p2→p3",
+      "seq": 15,
+      "time": 15950
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 90,
+      "packetId": "p3",
+      "seq": 16,
+      "time": 17480
+    },
+    {
+      "axis": "C",
+      "dir": "F",
+      "count": 100,
+      "packetId": "p3",
+      "note": "C 换向跨包 p2→p3",
+      "seq": 17,
+      "time": 18840
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 145,
+      "packetId": "p4",
+      "seq": 18,
+      "time": 20710
+    },
+    {
+      "axis": "B",
+      "dir": "R",
+      "count": 120,
+      "packetId": "p4",
+      "note": "B 换向跨包 p3→p4",
+      "seq": 19,
+      "time": 22070
+    },
+    {
+      "axis": "C",
+      "dir": "F",
+      "count": 130,
+      "packetId": "p4",
+      "seq": 20,
+      "time": 23090
+    },
+    {
+      "axis": "A",
+      "event": "zero",
+      "packetId": "p5",
+      "note": "检定人员手动归零",
+      "seq": 21,
+      "time": 23090
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 153,
+      "packetId": "p5",
+      "seq": 22,
+      "time": 23090
+    },
+    {
+      "axis": "B",
+      "dir": "R",
+      "count": 80,
+      "packetId": "p5",
+      "seq": 23,
+      "time": 24450
+    },
+    {
+      "axis": "C",
+      "dir": "F",
+      "count": 200,
+      "packetId": "p5",
+      "seq": 24,
+      "time": 26830
+    },
+    {
+      "axis": "A",
+      "event": "replace",
+      "startCount": 500,
+      "shaft": "A-S2",
+      "packetId": "p6",
+      "note": "换新轴",
+      "seq": 25,
+      "time": 26830
+    },
+    {
+      "axis": "A",
+      "dir": "F",
+      "count": 560,
+      "packetId": "p6",
+      "seq": 26,
+      "time": 26830
+    },
+    {
+      "axis": "B",
+      "dir": "F",
+      "count": 100,
+      "packetId": "p6",
+      "note": "B 换向跨包 p5→p6",
+      "seq": 27,
+      "time": 27510
+    },
+    {
+      "axis": "C",
+      "dir": "R",
+      "count": 170,
+      "packetId": "p6",
+      "note": "C 换向跨包 p5→p6",
+      "seq": 28,
+      "time": 28530
+    }
+  ]
+}

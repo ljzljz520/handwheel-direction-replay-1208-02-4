@@ -1,0 +1,33 @@
+# HWTAPE/MAINT
+# name=三轴保养回放：独立圈签、换向跨包、手动归零与换新轴
+# cells_per_turn=72
+# thresholds=72,144,288,576
+# 字段: X=轴 Q=序号 D=方向 C=计数 M=停转毫秒 EV=维护动作 SH=新轴 SC=起算点 P=分包 T=毫秒 N=备注
+X=A Q=1 D=F C=0 T=0 P=p1 N=A 起点
+X=B Q=2 D=F C=0 T=0 P=p1 N=B 起点
+X=C Q=3 D=F C=0 T=0 P=p1 N=C 起点
+X=A Q=4 D=F C=60 T=2040 P=p1
+X=B Q=5 D=F C=20 T=2720 P=p1
+X=B Q=6 D=F C=40 T=3400 P=p1
+X=C Q=7 D=F C=90 T=6460 P=p1
+X=A Q=8 D=R C=30 T=7480 P=p2 N=A 换向跨包 p1→p2
+X=B Q=9 D=F C=80 T=8840 P=p2
+X=B Q=10 D=S C=80 M=1500 T=8840 P=p2 N=B 停转，不累计
+X=C Q=11 D=R C=60 T=9860 P=p2 N=C 换向跨包 p1→p2
+X=A Q=12 D=R C=10 T=10540 P=p2
+X=B Q=13 D=F C=130 T=13740 P=p3
+X=B Q=14 D=F C=160 T=14760 P=p3
+X=A Q=15 D=F C=45 T=15950 P=p3 N=A 换向跨包 p2→p3
+X=A Q=16 D=F C=90 T=17480 P=p3
+X=C Q=17 D=F C=100 T=18840 P=p3 N=C 换向跨包 p2→p3
+X=A Q=18 D=F C=145 T=20710 P=p4
+X=B Q=19 D=R C=120 T=22070 P=p4 N=B 换向跨包 p3→p4
+X=C Q=20 D=F C=130 T=23090 P=p4
+X=A Q=21 EV=zero T=23090 P=p5 N=检定人员手动归零
+X=A Q=22 D=F C=153 T=23090 P=p5
+X=B Q=23 D=R C=80 T=24450 P=p5
+X=C Q=24 D=F C=200 T=26830 P=p5
+X=A Q=25 EV=replace SH=A-S2 SC=500 T=26830 P=p6 N=换新轴
+X=A Q=26 D=F C=560 T=26830 P=p6
+X=B Q=27 D=F C=100 T=27510 P=p6 N=B 换向跨包 p5→p6
+X=C Q=28 D=R C=170 T=28530 P=p6 N=C 换向跨包 p5→p6
